@@ -3,12 +3,11 @@
 {% block page_checkout_finish_teaser %}
     {{ parent() }}
 
-    {% set turmiteTransaction = page.order.transactions.last %}
-    {% set turmiteInvoiceUrl = turmiteTransaction.customFields.turmite_invoice_url %}
-    {% if turmiteInvoiceUrl and turmiteTransaction.stateMachineState.technicalName in ['open', 'in_progress', 'unconfirmed', 'paid_partially'] %}
-        <p class="finish-turmite-pending">
+    {% set turmiteFields = page.order.transactions.last.customFields %}
+    {% if turmiteFields.turmite_pending and turmiteFields.turmite_invoice_url %}
+        <p class="finish-teaser finish-turmite-pending">
             {{ 'turmite.pending'|trans|sw_sanitize }}
-            <a href="{{ turmiteInvoiceUrl }}">{{ 'turmite.openInvoice'|trans|sw_sanitize }}</a>
+            <a href="{{ turmiteFields.turmite_invoice_url }}">{{ 'turmite.openInvoice'|trans|sw_sanitize }}</a>
         </p>
     {% endif %}
 {% endblock %}

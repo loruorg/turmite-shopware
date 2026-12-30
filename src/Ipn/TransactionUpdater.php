@@ -38,6 +38,7 @@ class TransactionUpdater
     public const EVENTS = 'turmite_events';
 
     private const MAX_EVENTS = 50;
+    private const FINAL = [PaymentStatus::FINISHED, PaymentStatus::REFUNDED, PaymentStatus::EXPIRED, PaymentStatus::FAILED];
     private const PAID = [
         OrderTransactionStates::STATE_PAID,
         OrderTransactionStates::STATE_REFUNDED,
@@ -131,7 +132,11 @@ class TransactionUpdater
         } elseif ($isOld && !$payment->isPaid()) {
             $action = null;
         } else {
-            $changes += [self::PAYMENT_ID => $payment->paymentId, self::UPDATED => $updated];
+            $changes += [
+                self::PAYMENT_ID => $payment->paymentId,
+                self::UPDATED => $updated,
+                PaymentHandler::PENDING => !$isPaid && !\in_array($payment->paymentStatus, self::FINAL, true),
+            ];
             $this->show($order, $this->details($order, $transaction, $payment), $context);
             $action = $this->action($payment, $isPaid);
         }
@@ -192,7 +197,7 @@ class TransactionUpdater
             OrderFields::INVOICE => (string) $payment->invoiceId,
             OrderFields::PAYMENT => $payment->paymentId,
             OrderFields::STATUS => $payment->paymentStatus,
-            OrderFields::RECEIVED => \sprintf('%s of %s %s (%s)', $payment->actuallyPaid, $payment->payAmount, strtoupper($payment->payCurrency), $payment->network),
+            OrderFields::RECEIVED => \sprintf('%s of %s %s, network %s', $payment->actuallyPaid, $payment->payAmount, strtoupper($payment->payCurrency), $payment->network),
             OrderFields::HASH => (string) $payment->payinHash,
             OrderFields::NOTE => $note,
         ];

@@ -227,7 +227,22 @@ const tests = {
     assert.equal((await read(q.id)).state, 'cancelled');
     assert.ok(cancel.includes('turmite-cancel=1'));
   },
-  async 'the method is hidden without settings'() {
+  async 'settings: a failed invoice request sends the customer to the error URL'() {
+    const store = await customer();
+    await store('context', { paymentMethodId: method.id }, 'PATCH');
+    const placed = await store('checkout/order', {});
+    await admin('_action/system-config/batch', { [channel.id]: { 'TurmitePayment.config.apiKey': 'tm_wrong' } });
+    const url = await start(store, placed.id);
+    await admin('_action/system-config/batch', { [channel.id]: { 'TurmitePayment.config.apiKey': null } });
+    assert.match(url, /\/error\?error-code=/);
+    assert.equal((await read(placed.id)).state, 'failed');
+    // The customer tries again after the merchant fixed the key.
+    await store('order/payment', { orderId: placed.id, paymentMethodId: method.id });
+    assert.match(await start(store, placed.id), /\/i\/[\w-]+$/);
+    await testbed('pay', placed.orderNumber);
+    await until(placed.id, 'paid');
+  },
+  async 'settings: the method is hidden without them'() {
     const store = await customer();
     const list = async () => (await store('payment-method', { onlyAvailable: true })).elements.map((m) => m.technicalName);
     assert.ok((await list()).includes('payment_turmite'));
@@ -259,8 +274,8 @@ async function check(name) {
   }
 }
 const names = Object.keys(tests).filter((name) => !only || name.includes(only));
-// This test takes the settings away for a moment, so no other test may run at the same time.
-const alone = names.filter((name) => name.startsWith('the method is hidden'));
+// These tests change the settings for a moment, so no other test may run at the same time.
+const alone = names.filter((name) => name.startsWith('settings:'));
 const queue = names.filter((name) => !alone.includes(name));
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (queue.length) await check(queue.shift());

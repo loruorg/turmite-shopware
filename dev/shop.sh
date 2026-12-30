@@ -41,7 +41,18 @@ ENV
   for _ in $(seq 60); do docker exec $name-db mariadb -h127.0.0.1 -P$((port + 1)) -uroot -pshop -e 'select 1' >/dev/null 2>&1 && break; sleep 1; done
   console system:install --basic-setup --force --shop-locale=en-GB --shop-currency=EUR
   console assets:install
-  docker run -d --name $name-web "${options[@]}" -e PHP_CLI_SERVER_WORKERS=12 "$image" php -S "127.0.0.1:$port" -t public public/index.php >/dev/null
+  console system:config:set core.frw.completedAt 2026-01-01T00:00:00+00:00
+  # PHP's web server gives each request to the router, so the router must let it send the static files.
+  cat >"$work/router.php" <<'PHP'
+<?php
+if (is_file(__DIR__ . '/public' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH))) {
+    return false;
+}
+$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/public/index.php';
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+require __DIR__ . '/public/index.php';
+PHP
+  docker run -d --name $name-web "${options[@]}" -e PHP_CLI_SERVER_WORKERS=12 "$image" php -S "127.0.0.1:$port" -t public router.php >/dev/null
   echo "$url is up"
   ;;
 zip)
@@ -53,7 +64,11 @@ zip)
   console system:config:set TurmitePayment.config.serverUrl "$TURMITE_URL"
   console system:config:set TurmitePayment.config.apiKey "$TURMITE_API_KEY"
   console system:config:set TurmitePayment.config.ipnSecret "$TURMITE_IPN_SECRET"
-  console cache:clear
+  console assets:install
+  # The web server has its own cache folder, which cache:clear on the command line does not empty.
+  docker stop $name-web >/dev/null
+  find "$work/var/cache" -mindepth 1 -delete
+  docker start $name-web >/dev/null
   ;;
 bin) shift; console "$@" ;;
 run) shift; run "$@" ;;

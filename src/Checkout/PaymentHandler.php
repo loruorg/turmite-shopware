@@ -35,6 +35,11 @@ class PaymentHandler extends AbstractPaymentHandler
     public const INVOICE_IDS = 'turmite_invoice_ids';
     public const INVOICE_URL = 'turmite_invoice_url';
 
+    /**
+     * True while the finish page must say that the payment is not confirmed. That page does not load the payment state.
+     */
+    public const PENDING = 'turmite_pending';
+
     private const CANCEL = 'turmite-cancel';
 
     /**
@@ -89,6 +94,7 @@ class PaymentHandler extends AbstractPaymentHandler
             'customFields' => [
                 self::INVOICE_IDS => [...self::invoiceIds($entity), $invoice->id],
                 self::INVOICE_URL => $invoice->invoiceUrl,
+                self::PENDING => true,
             ],
         ]], $context);
         $this->orders->update([['id' => $order->getId(), 'customFields' => [OrderFields::INVOICE => $invoice->id]]], $context);
