@@ -26,9 +26,10 @@ return static function (ContainerConfigurator $configurator): void {
         ->args([service('order_transaction.repository'), service('order.repository'), service(Settings::class), service('router'), $logger])
         ->tag('shopware.payment.method');
 
-    // The outermost decorator, so a cached answer of the core does not show a method without settings.
+    // Inside the cache of the core (its priority is -1000), because the Store API of 6.6 calls that cache directly.
+    // The core notes the settings that a route reads, and drops the cached answer when one of them changes.
     $services->set(PaymentMethodRoute::class)
-        ->decorate(CorePaymentMethodRoute::class, null, -10000)
+        ->decorate(CorePaymentMethodRoute::class)
         ->args([service('.inner'), service(Settings::class)]);
 
     $services->set(TransactionUpdater::class)
