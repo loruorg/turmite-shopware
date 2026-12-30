@@ -1,0 +1,9 @@
+monolog:
+    channels: ['turmite_payment']
+    handlers:
+        turmite_payment:
+            type: rotating_file
+            path: '%kernel.logs_dir%/TurmitePayment.log'
+            level: info
+            max_files: 30
+            channels: ['turmite_payment']

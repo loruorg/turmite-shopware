@@ -1,0 +1,6 @@
+{
+    "turmite": {
+        "pending": "The payment is not confirmed yet. The order changes when the network confirms the payment.",
+        "openInvoice": "Open the payment page"
+    }
+}

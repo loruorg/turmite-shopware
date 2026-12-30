@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/turmitepayment/administration/",
+  "entryPoints": {
+    "turmite-payment": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/turmitepayment/administration/js/turmite-payment-HIOL5AUS.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.0.4",
+    7,
+    0,
+    4
+  ],
+  "viteServer": null
+}

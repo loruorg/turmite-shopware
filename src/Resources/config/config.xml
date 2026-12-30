@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Turmite server</title>
+        <title lang="de-DE">Turmite-Server</title>
+
+        <input-field type="text">
+            <name>serverUrl</name>
+            <label>Turmite URL</label>
+            <label lang="de-DE">Turmite-URL</label>
+            <placeholder>https://pay.example.com</placeholder>
+            <helpText>The site URL of your Turmite server. It can have a path.</helpText>
+            <helpText lang="de-DE">Die Adresse deines Turmite-Servers. Sie kann einen Pfad haben.</helpText>
+        </input-field>
+
+        <input-field type="password">
+            <name>apiKey</name>
+            <label>API key</label>
+            <label lang="de-DE">API-Schlüssel</label>
+            <helpText>A project API key from the Turmite dashboard. It starts with tm_.</helpText>
+            <helpText lang="de-DE">Ein API-Schlüssel des Projekts aus dem Turmite-Dashboard. Er beginnt mit tm_.</helpText>
+        </input-field>
+
+        <input-field type="password">
+            <name>ipnSecret</name>
+            <label>IPN secret</label>
+            <label lang="de-DE">IPN-Secret</label>
+            <helpText>The IPN secret of the same project. It verifies each payment update. Customers see the payment method only when all three fields are set.</helpText>
+            <helpText lang="de-DE">Das IPN-Secret desselben Projekts. Damit prüft der Shop jede Zahlungsmeldung. Kunden sehen die Zahlungsart erst, wenn alle drei Felder ausgefüllt sind.</helpText>
+        </input-field>
+
+        <component name="turmite-api-test">
+            <name>apiTest</name>
+        </component>
+    </card>
+</config>

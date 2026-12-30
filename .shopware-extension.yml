@@ -1,0 +1,27 @@
+compatibility_date: "2026-12-01"
+build:
+  shopwareVersionConstraint: "~6.7.0"
+  zip:
+    composer:
+      # The packaging skips the libraries for Shopware 6.5 and later, so dev/vendor.sh adds them.
+      enabled: false
+    assets:
+      enabled: true
+      # Writes the admin files for Shopware 6.6 and for 6.7.
+      enable_es_build_for_admin: true
+    pack:
+      before_hooks:
+        # The excludes below are already gone when the hooks run, so the hook removes dev/.
+        - dev/vendor.sh
+        - rm -rf dev
+      excludes:
+        paths:
+          - .github
+          - .shopware-extension.yml
+          - AGENTS.md
+          - CLAUDE.md
+          - tests
+          - phpstan.neon
+          - phpunit.xml
+          - .php-cs-fixer.dist.php
+          - .gitattributes

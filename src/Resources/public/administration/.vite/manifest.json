@@ -1,0 +1,9 @@
+{
+  "main.js": {
+    "file": "js/turmite-payment-HIOL5AUS.js",
+    "name": "turmite-payment",
+    "src": "main.js",
+    "isEntry": true,
+    "css": []
+  }
+}

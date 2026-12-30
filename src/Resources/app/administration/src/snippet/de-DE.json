@@ -1,0 +1,10 @@
+{
+    "turmite-api-test": {
+        "button": "Verbindung testen",
+        "title": "Turmite",
+        "success": "Die Verbindung funktioniert. Die URL und der API-Schlüssel sind richtig.",
+        "key": "Der Server hat den API-Schlüssel abgelehnt.",
+        "server": "Der Server hat nicht wie erwartet geantwortet: {message}",
+        "settings": "Gib zuerst eine vollständige Turmite-URL und einen API-Schlüssel ein."
+    }
+}

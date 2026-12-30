@@ -1,0 +1,10 @@
+{
+    "turmite-api-test": {
+        "button": "Test the connection",
+        "title": "Turmite",
+        "success": "The connection works. The URL and the API key are correct.",
+        "key": "The server refused the API key.",
+        "server": "The server did not answer as expected: {message}",
+        "settings": "Enter a full Turmite URL and an API key first."
+    }
+}

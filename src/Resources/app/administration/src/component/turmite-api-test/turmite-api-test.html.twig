@@ -1,0 +1,10 @@
+<div class="turmite-api-test">
+    <sw-button-process
+        :is-loading="isLoading"
+        :process-success="isSuccess"
+        @click="test"
+        @update:process-success="isSuccess = false"
+    >
+        {{ $tc('turmite-api-test.button') }}
+    </sw-button-process>
+</div>

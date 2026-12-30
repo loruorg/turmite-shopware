@@ -1,0 +1,10 @@
+* text=auto eol=lf
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.shopware-extension.yml export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/dev export-ignore
+/phpunit.xml export-ignore
+/tests export-ignore

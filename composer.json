@@ -1,0 +1,80 @@
+{
+  "name": "turmite/shopware-payment",
+  "description": "Crypto payments for Shopware 6 through your own Turmite server: Bitcoin, Monero, USDT, USDC and more, with no fee",
+  "type": "shopware-platform-plugin",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "shopware",
+    "shopware-6",
+    "payment",
+    "payment-gateway",
+    "crypto-payments",
+    "bitcoin",
+    "monero",
+    "usdt",
+    "usdc",
+    "turmite"
+  ],
+  "homepage": "https://turmite.com/docs/shopware/",
+  "authors": [
+    {
+      "name": "Turmite",
+      "email": "contact@turmite.com",
+      "homepage": "https://turmite.com",
+      "role": "Manufacturer"
+    }
+  ],
+  "support": {
+    "email": "contact@turmite.com",
+    "issues": "https://github.com/loruorg/turmite-shopware/issues",
+    "source": "https://github.com/loruorg/turmite-shopware",
+    "docs": "https://turmite.com/docs/shopware/"
+  },
+  "require": {
+    "php": ">=8.2",
+    "shopware/core": "~6.6.5 || ~6.7.0",
+    "turmite/sdk": "^1.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5 || ^12.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Turmite\\ShopwarePayment\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Turmite\\ShopwarePayment\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "Turmite\\ShopwarePayment\\TurmitePayment",
+    "label": {
+      "en-GB": "Turmite crypto payments",
+      "de-DE": "Turmite Krypto-Zahlungen"
+    },
+    "description": {
+      "en-GB": "Take Bitcoin, Monero, USDT, USDC and other coins in your shop. Customers pay on the invoice page of your own Turmite server, and a signed message updates the order. There is no fee.",
+      "de-DE": "Nimm Bitcoin, Monero, USDT, USDC und andere Coins an. Kunden zahlen auf der Rechnungsseite deines eigenen Turmite-Servers, und eine signierte Meldung aktualisiert die Bestellung."
+    },
+    "manufacturerLink": {
+      "en-GB": "https://turmite.com",
+      "de-DE": "https://turmite.com"
+    },
+    "supportLink": {
+      "en-GB": "https://github.com/loruorg/turmite-shopware/issues",
+      "de-DE": "https://github.com/loruorg/turmite-shopware/issues"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "symfony/runtime": true
+    }
+  }
+}
