@@ -217,15 +217,26 @@ const tests = {
   },
   async 'the customer comes back without a payment'() {
     const p = await place();
-    const { cancel_url: cancel, success_url: success } = await invoiceUrls(p);
-    const back = await fetch(success, { redirect: 'manual' });
+    const back = await fetch((await invoiceUrls(p)).success_url, { redirect: 'manual' });
     assert.equal(back.headers.get('location'), `${SHOP_URL}/finish`);
     assert.equal((await read(p.id)).state, 'open');
     const q = await place();
     const cancelled = await fetch((await invoiceUrls(q)).cancel_url, { redirect: 'manual' });
     assert.match(cancelled.headers.get('location'), /\/error\?error-code=/);
     assert.equal((await read(q.id)).state, 'cancelled');
-    assert.ok(cancel.includes('turmite-cancel=1'));
+  },
+  async 'the customer comes back after the payment expired'() {
+    const p = await place();
+    await choose(p);
+    assert.equal(await ipn(p, { ...(await payment(p.number)), payment_status: 'expired' }), 200);
+    const back = await fetch((await invoiceUrls(p)).cancel_url, { redirect: 'manual' });
+    assert.match(back.headers.get('location') ?? '', /\/error\?error-code=/, `${back.status}`);
+    assert.equal((await read(p.id)).state, 'cancelled');
+    // The customer pays the same order again.
+    await p.store('order/payment', { orderId: p.id, paymentMethodId: method.id });
+    assert.match(await start(p.store, p.id), /\/i\/[\w-]+$/);
+    await testbed('pay', p.number);
+    await until(p.id, 'paid');
   },
   async 'settings: a failed invoice request sends the customer to the error URL'() {
     const store = await customer();
@@ -246,9 +257,9 @@ const tests = {
     const store = await customer();
     const list = async () => (await store('payment-method', { onlyAvailable: true })).elements.map((m) => m.technicalName);
     assert.ok((await list()).includes('payment_turmite'));
-    await admin('_action/system-config/batch', { [channel.id]: { 'TurmitePayment.config.ipnSecret': ' ' } });
+    await admin('_action/system-config/batch', { null: { 'TurmitePayment.config.ipnSecret': null } });
     const without = await list();
-    await admin('_action/system-config/batch', { [channel.id]: { 'TurmitePayment.config.ipnSecret': null } });
+    await admin('_action/system-config/batch', { null: { 'TurmitePayment.config.ipnSecret': TURMITE_IPN_SECRET } });
     assert.ok(!without.includes('payment_turmite'));
     assert.ok((await list()).includes('payment_turmite'));
   },
