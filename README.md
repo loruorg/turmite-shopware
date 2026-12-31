@@ -42,7 +42,7 @@ Customers see the payment method when all three settings are set. Its name and d
 | `expired` | Cancelled |
 | `refunded` | Refunded |
 
-The order itself keeps its status, so use the Flow Builder for more. A payment that comes late makes a cancelled transaction
+The order itself keeps its status, so use the Flow Builder for more. A payment that comes late makes a canceled transaction
 paid. When the price, the currency or the invoice of a payment does not agree with the order, the status is Unconfirmed, and a
 note in the custom fields of the order tells why.
 

@@ -168,7 +168,7 @@ class TransactionUpdater
     }
 
     /**
-     * A cancelled transaction must be open before it can be paid, for example when the payment came late.
+     * A canceled transaction must be open before it can be paid, for example when the payment came late.
      */
     private function transition(string $id, string $action, Context $context): void
     {
