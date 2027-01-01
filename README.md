@@ -4,7 +4,7 @@ Crypto payments for Shopware 6 through your own [Turmite](https://turmite.com) s
 gateway for Bitcoin, Monero, Ethereum, USDT, USDC and other coins. The customer pays on the invoice page of your server, and a
 signed message updates the order. This plugin holds no keys and no funds.
 
-Docs: [Shopware plugin](https://turmite.com/docs/shopware/). The server: [loruorg/turmite](https://github.com/loruorg/turmite).
+Docs: [Shopware plugin](https://turmite.com/docs/shopware/). The server: [turmitehq/turmite](https://github.com/turmitehq/turmite).
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Docs: [Shopware plugin](https://turmite.com/docs/shopware/). The server: [loruor
 
 ## Install
 
-Upload `TurmitePayment.zip` from the [latest release](https://github.com/loruorg/turmite-shopware/releases) under
+Upload `TurmitePayment.zip` from the [latest release](https://github.com/turmitehq/turmite-shopware/releases) under
 **Extensions > My extensions**, then install and activate it. With Composer:
 
 ```sh

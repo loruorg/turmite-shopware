@@ -27,8 +27,8 @@
   ],
   "support": {
     "email": "contact@turmite.com",
-    "issues": "https://github.com/loruorg/turmite-shopware/issues",
-    "source": "https://github.com/loruorg/turmite-shopware",
+    "issues": "https://github.com/turmitehq/turmite-shopware/issues",
+    "source": "https://github.com/turmitehq/turmite-shopware",
     "docs": "https://turmite.com/docs/shopware/"
   },
   "require": {
@@ -64,8 +64,8 @@
       "de-DE": "https://turmite.com"
     },
     "supportLink": {
-      "en-GB": "https://github.com/loruorg/turmite-shopware/issues",
-      "de-DE": "https://github.com/loruorg/turmite-shopware/issues"
+      "en-GB": "https://github.com/turmitehq/turmite-shopware/issues",
+      "de-DE": "https://github.com/turmitehq/turmite-shopware/issues"
     }
   },
   "scripts": {

@@ -1,7 +1,7 @@
 # turmite/shopware-payment
 
 Shopware 6 plugin `TurmitePayment`: a payment method with a redirect to the invoice page of a Turmite server
-(https://github.com/loruorg/turmite). It uses the Composer package `turmite/sdk` for the API and the webhook signature.
+(https://github.com/turmitehq/turmite). It uses the Composer package `turmite/sdk` for the API and the webhook signature.
 
 - `src/Checkout/PaymentHandler.php` creates the invoice. A transaction can have more than one: the customer can start again.
 - `src/Ipn/IpnController.php` receives the IPN in the Store API scope, without a login. `TransactionUpdater.php` applies it under
